@@ -24,7 +24,7 @@ pdf: Tor-Nelson-Resume.pdf
 
 **Seattle, WA · 2025 – Present** *(concurrent with Prairie IT Services)*
 
-Designed and built **Copybook** ([URL: Copybook link]), a production SaaS for developing AI literacy by designing intentional AI interactions, and the AI development harness that produced it.
+Designed and built **Copybook** ([copybookai.onmission.systems](https://copybookai.onmission.systems)), a production SaaS for developing AI literacy by designing intentional AI interactions, and the AI development harness that produced it.
 
 - **Architected the product and built it to production standard.** TypeScript end to end: React 18 and Vite, Express, Drizzle ORM on Neon serverless PostgreSQL, Zod, Zustand, and TanStack Query, with Stripe payments, Passport (local and Google OAuth), Helmet, CSRF protection, rate limiting, and Winston logging. Set the architecture and design patterns, and directed the refactors that held the codebase to them.
 - **Designed and operated the development harness.** Staged planning carries each change from product design through system-change planning to phased implementation, with a review gate at every stage boundary and decision records and validation reports keeping the work auditable. Review began as line-by-line reading of generated code and relaxed as the harness proved reliable, with automation increasing to match.
