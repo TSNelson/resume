@@ -39,7 +39,8 @@ Both media carry the same words. Formatting differs by medium:
 | Guard | Protects against |
 |---|---|
 | No `[URL…]`, `[TODO…]`, `[TBD…]`, or `{{` in the body | Shipping an unresolved placeholder. A stray `{{` would also be interpreted as Liquid on the web page. |
-| Front matter has `name, location, phone, email, links, stack, pdf, title, layout`; every link is `https://` | A broken or partial header in either medium; insecure links |
+| Front matter has `full_name, location, phone, email, links, stack, pdf, title, layout`; every link is `https://` | A broken or partial header in either medium; insecure links |
+| Front matter uses none of Jekyll's reserved page variables (`name`, `path`, `url`, `content`, …) | Jekyll overriding a header field: `name` rendered as `index.md` on the first publish |
 | The PDF has 1–2 pages | Layout drift that spills onto a third page |
 | The PDF text contains, in order: name, Experience, OnMission Systems, Prairie IT Services, Technical, Education | A missing or scrambled text layer, which breaks ATS parsing and copy-paste. Comparison ignores spacing and case, because the letter-spaced headings extract as `E X P E R I E N C E`. |
 | Page 1 contains OnMission Systems; page 2 contains Prairie IT Services | "Page 1 carries OnMission" silently becoming false |
