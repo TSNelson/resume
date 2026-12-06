@@ -27,7 +27,7 @@ section { width: 625px; }
 // The two-column layout now needs 1075px plus body padding, so it collapses to
 // one column below 1200px instead of the theme's 960px.
 @media screen and (max-width: 1200px) {
-  div.wrapper { width: auto; margin: 0; }
+  div.wrapper { width: auto; max-width: 760px; margin: 0 auto; }
   header, section { float: none; position: static; width: auto; }
   header { padding-right: 0; }
   section { border: 1px solid #e5e5e5; border-width: 1px 0; padding: 24px 0; margin: 0 0 24px; }
