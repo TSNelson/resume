@@ -55,39 +55,39 @@ PRINT_CSS = """
 @page :first { @bottom-right { content: none; } }
 
 :root { --ink: #1b1d1f; --muted: #5b6168; --accent: #1f4b6e; --rule: #c9ced3; }
-html { font-family: Plex, sans-serif; font-size: 9.8pt; line-height: 1.4; color: var(--ink); }
+html { font-family: Plex, sans-serif; font-size: 10.4pt; line-height: 1.45; color: var(--ink); }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
 strong { font-weight: 600; }
 
-header { margin-bottom: 9pt; }
-header h1 { font-size: 21pt; font-weight: 600; letter-spacing: -0.01em; color: var(--accent); margin: 0 0 2pt 0; line-height: 1.1; }
-header .contact { font-size: 8.8pt; color: var(--muted); margin: 0; }
+header { margin-bottom: 12pt; }
+header h1 { font-size: 23pt; font-weight: 600; letter-spacing: -0.01em; color: var(--accent); margin: 0 0 3pt 0; line-height: 1.1; }
+header .contact { font-size: 9.3pt; color: var(--muted); margin: 0; }
 header .contact span.item { white-space: nowrap; }
 header .contact .sep { margin: 0 4pt; color: var(--rule); }
 
-.summary p { margin: 0 0 5pt 0; }
-.stack { font-size: 8.6pt; color: var(--muted); margin: 0 0 4pt 0; }
+.summary p { margin: 0 0 7pt 0; }
+.stack { font-size: 9.1pt; color: var(--muted); margin: 0 0 4pt 0; }
 .stack strong { color: var(--ink); }
 
 h2 {
-  font-size: 8.4pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+  font-size: 8.9pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
   color: var(--accent); border-bottom: 0.6pt solid var(--rule);
-  padding-bottom: 2pt; margin: 12pt 0 6pt 0;
+  padding-bottom: 3pt; margin: 17pt 0 8pt 0;
   break-after: avoid;
 }
-h3 { font-size: 10.3pt; font-weight: 600; margin: 9pt 0 0 0; break-after: avoid; }
-h3 em { font-weight: 400; font-style: normal; color: var(--muted); font-size: 9pt; }
-p.meta { font-size: 8.6pt; color: var(--muted); margin: 0 0 4pt 0; break-after: avoid; }
+h3 { font-size: 11pt; font-weight: 600; margin: 13pt 0 1pt 0; break-after: avoid; }
+h3 em { font-weight: 400; font-style: normal; color: var(--muted); font-size: 9.5pt; }
+p.meta { font-size: 9.1pt; color: var(--muted); margin: 0 0 6pt 0; break-after: avoid; }
 p.meta strong { font-weight: 400; }
-p { margin: 0 0 4pt 0; orphans: 3; widows: 3; }
+p { margin: 0 0 5pt 0; orphans: 3; widows: 3; }
 p.intro { break-inside: avoid; }
 
-ul { margin: 3pt 0 0 0; padding-left: 11pt; }
-li { margin: 0 0 3.2pt 0; break-inside: avoid; }
+ul { margin: 5pt 0 0 0; padding-left: 12pt; }
+li { margin: 0 0 5pt 0; break-inside: avoid; }
 li::marker { color: var(--accent); }
 
-.technical p { margin: 0 0 3pt 0; }
+.technical p { margin: 0 0 5pt 0; }
 """
 
 
