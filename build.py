@@ -25,7 +25,9 @@ FONT_DIR = HERE / "fonts"
 
 FRONT_MATTER = re.compile(r"^---\n(.*?)\n---\n(.*)$", re.S)
 PLACEHOLDER = re.compile(r"\[(URL|TODO|TBD)[^\]]*\]|\{\{")
-REQUIRED_KEYS = ["name", "location", "phone", "email", "links", "stack", "pdf", "title", "layout"]
+REQUIRED_KEYS = ["full_name", "location", "phone", "email", "links", "stack", "pdf", "title", "layout"]
+# Jekyll sets these page variables itself, overriding front matter: `name` renders as "index.md".
+JEKYLL_RESERVED = ["name", "path", "url", "dir", "content", "excerpt", "id", "collection", "next", "previous"]
 
 
 def load():
@@ -113,9 +115,9 @@ def pdf(meta, body):
     contact = f"{line1}<br>{line2}"
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>{meta['title']}</title>
-<meta name="author" content="{meta['name']}">
+<meta name="author" content="{meta['full_name']}">
 <style>{PRINT_CSS.replace('{fd}', FONT_DIR.as_uri())}</style></head><body>
-<header><h1>{meta['name']}</h1><p class="contact">{contact}</p></header>
+<header><h1>{meta['full_name']}</h1><p class="contact">{contact}</p></header>
 <section class="summary">{summary}<p class="stack"><strong>Working stack:</strong> {meta['stack']}</p></section>
 {rest}
 </body></html>"""
@@ -171,6 +173,9 @@ def check(strict):
     missing = [k for k in REQUIRED_KEYS if not meta.get(k)]
     if missing:
         problems.append(f"resume.md: front matter missing {', '.join(missing)}")
+    reserved = [k for k in JEKYLL_RESERVED if k in meta]
+    if reserved:
+        problems.append(f"resume.md: front matter uses Jekyll-reserved {', '.join(reserved)}; the page would ignore it")
     for link in meta.get("links") or []:
         url = (link or {}).get("url", "")
         if not url.startswith("https://"):
@@ -186,7 +191,7 @@ def check(strict):
         if not 1 <= len(pages) <= 2:
             problems.append(f"{built_pdf.name}: {len(pages)} pages, expected 1-2")
         whole, pos = "".join(pages), 0
-        for marker in [meta.get("name", ""), "Experience", "OnMission Systems",
+        for marker in [meta.get("full_name", ""), "Experience", "OnMission Systems",
                        "Prairie IT Services", "Technical", "Education"]:
             found = whole.find(squash(marker), pos)
             if not marker or found < 0:

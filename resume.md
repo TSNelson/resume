@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Tor Nelson - Resume
-name: Tor Nelson
+full_name: Tor Nelson
 location: Seattle, Washington
 phone: (425) 686-8842
 email: tor.nelson@gmail.com
